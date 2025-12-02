@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physiotherapy Clinic Survey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="survey-card">
+            <div class="header">
+                <div class="header-icon">🏥</div>
+                <h1>Patient Satisfaction Survey</h1>
+                <p>Help us improve our physiotherapy services</p>
+            </div>
+
+            <div class="survey-content" id="surveyContent">
+                <!-- Personal Information -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-icon">👤</span>
+                        <h2 class="section-title">Personal Information</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Age <span class="required">*</span></label>
+                            <input type="number" class="form-control" id="age" min="1" max="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Gender <span class="required">*</span></label>
+                            <select class="form-control" id="gender" required>
+                                <option value="">Select...</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visit Information -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-icon">📅</span>
+                        <h2 class="section-title">Visit Information</h2>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Visit <span class="required">*</span></label>
+                        <input type="date" class="form-control" id="visitDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason for Visit <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="visitReason" placeholder="e.g., Back pain, Sports injury, Post-surgery rehabilitation" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Is this your first visit? <span class="required">*</span></label>
+                        <select class="form-control" id="previousVisits" required>
+                            <option value="">Select...</option>
+                            <option value="first">Yes, first visit</option>
+                            <option value="2-5">No, 2-5 visits</option>
+                            <option value="6-10">No, 6-10 visits</option>
+                            <option value="more">No, more than 10 visits</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Treatment Feedback -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-icon">💊</span>
+                        <h2 class="section-title">Treatment Feedback</h2>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Pain Level (0 = No pain, 10 = Severe pain) <span class="required">*</span></label>
+                        <div class="range-container">
+                            <input type="range" id="painLevel" min="0" max="10" value="5" oninput="updatePainValue(this.value)">
+                            <div class="range-value" id="painValue">5</div>
+                            <div class="range-labels">
+                                <span>0 - No Pain</span>
+                                <span>10 - Severe</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>How satisfied are you with your treatment? <span class="required">*</span></label>
+                        <select class="form-control" id="treatmentSatisfaction" required>
+                            <option value="">Select...</option>
+                            <option value="very-satisfied">Very Satisfied</option>
+                            <option value="satisfied">Satisfied</option>
+                            <option value="neutral">Neutral</option>
+                            <option value="dissatisfied">Dissatisfied</option>
+                            <option value="very-dissatisfied">Very Dissatisfied</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Rate your therapist (1-5 stars) <span class="required">*</span></label>
+                        <select class="form-control" id="therapistRating" required>
+                            <option value="">Select rating...</option>
+                            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ Very Good</option>
+                            <option value="3">⭐⭐⭐ Good</option>
+                            <option value="2">⭐⭐ Fair</option>
+                            <option value="1">⭐ Poor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Facility & Service -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-icon">🏢</span>
+                        <h2 class="section-title">Facility & Service</h2>
+                    </div>
+                    <div class="form-group">
+                        <label>Rate our facility cleanliness and comfort <span class="required">*</span></label>
+                        <select class="form-control" id="facilityRating" required>
+                            <option value="">Select rating...</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="good">Good</option>
+                            <option value="average">Average</option>
+                            <option value="below-average">Below Average</option>
+                            <option value="poor">Poor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>How long did you wait for your appointment? <span class="required">*</span></label>
+                        <select class="form-control" id="waitTime" required>
+                            <option value="">Select...</option>
+                            <option value="0-5">0-5 minutes</option>
+                            <option value="5-15">5-15 minutes</option>
+                            <option value="15-30">15-30 minutes</option>
+                            <option value="30-60">30-60 minutes</option>
+                            <option value="60+">More than 60 minutes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Would you recommend our clinic to others? <span class="required">*</span></label>
+                        <select class="form-control" id="wouldRecommend" required>
+                            <option value="">Select...</option>
+                            <option value="definitely">Definitely</option>
+                            <option value="probably">Probably</option>
+                            <option value="not-sure">Not Sure</option>
+                            <option value="probably-not">Probably Not</option>
+                            <option value="definitely-not">Definitely Not</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Additional Feedback -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-icon">💬</span>
+                        <h2 class="section-title">Additional Feedback</h2>
+                    </div>
+                    <div class="form-group">
+                        <label>What can we improve?</label>
+                        <textarea class="form-control" id="improvements" placeholder="Please share your suggestions..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Any other comments?</label>
+                        <textarea class="form-control" id="comments" placeholder="Share your experience with us..."></textarea>
+                    </div>
+                </div>
+
+                <button class="submit-btn" onclick="submitSurvey()">
+                    <span>📤</span>
+                    Submit Survey
+                </button>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">✅</div>
+                <h2>Thank You!</h2>
+                <p>Your feedback has been submitted successfully. We appreciate your time and will use your responses to improve our services.</p>
+                <button class="reset-btn" onclick="resetSurvey()">Submit Another Response</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Thank you for helping us improve our services!</p>
+        </div>
+    </div>
+
+    <script>
+        function updatePainValue(value) {
+            document.getElementById('painValue').textContent = value;
+        }
+
+        function submitSurvey() {
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const visitDate = document.getElementById('visitDate').value;
+            const visitReason = document.getElementById('visitReason').value;
+            const previousVisits = document.getElementById('previousVisits').value;
+            const treatmentSatisfaction = document.getElementById('treatmentSatisfaction').value;
+            const therapistRating = document.getElementById('therapistRating').value;
+            const facilityRating = document.getElementById('facilityRating').value;
+            const waitTime = document.getElementById('waitTime').value;
+            const wouldRecommend = document.getElementById('wouldRecommend').value;
+
+            if (!name || !age || !gender || !visitDate || !visitReason || !previousVisits || 
+                !treatmentSatisfaction || !therapistRating || !facilityRating || !waitTime || !wouldRecommend) {
+                alert('Please fill in all required fields marked with *');
+                return;
+            }
+
+            const formData = {
+                name: name,
+                age: age,
+                gender: gender,
+                phone: document.getElementById('phone').value,
+                visitDate: visitDate,
+                visitReason: visitReason,
+                previousVisits: previousVisits,
+                painLevel: document.getElementById('painLevel').value,
+                treatmentSatisfaction: treatmentSatisfaction,
+                therapistRating: therapistRating,
+                facilityRating: facilityRating,
+                waitTime: waitTime,
+                wouldRecommend: wouldRecommend,
+                improvements: document.getElementById('improvements').value,
+                comments: document.getElementById('comments').value
+            };
+
+            console.log('Survey submitted:', formData);
+
+            document.getElementById('surveyContent').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+        }
+
+        function resetSurvey() {
+            document.getElementById('name').value = '';
+            document.getElementById('age').value = '';
+            document.getElementById('gender').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('visitDate').value = '';
+            document.getElementById('visitReason').value = '';
+            document.getElementById('previousVisits').value = '';
+            document.getElementById('painLevel').value = '5';
+            document.getElementById('painValue').textContent = '5';
+            document.getElementById('treatmentSatisfaction').value = '';
+            document.getElementById('therapistRating').value = '';
+            document.getElementById('facilityRating').value = '';
+            document.getElementById('waitTime').value = '';
+            document.getElementById('wouldRecommend').value = '';
+            document.getElementById('improvements').value = '';
+            document.getElementById('comments').value = '';
+
+            document.getElementById('surveyContent').style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
